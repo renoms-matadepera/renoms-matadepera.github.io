@@ -431,3 +431,8 @@ footer {
     padding: 1em;
     margin-top: auto;
 }
+
+/* Etiquetes de layout.js (capçalera i peu comuns): no alteren el disseny */
+site-header, site-footer {
+    display: contents;
+}
