@@ -436,3 +436,130 @@ footer {
 site-header, site-footer {
     display: contents;
 }
+
+/* ===== Fitxes de les cases (cases/<casa>.html) ===== */
+header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu propi <h1> */
+    margin: 0.67em 0 0.2em;
+    font-weight: bold;
+}
+.fitxa-casa {
+    width: min(900px, calc(100% - 2em));
+    margin: 1.5em auto 3em;
+}
+.fitxa-casa h1 {
+    color: #541500;
+    font-size: 1.8rem;
+    margin: 0 0 0.6em;
+}
+.fitxa-casa h2.info-label {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    margin: 1.6em 0 0.3em;
+    color: #444;
+}
+.fitxa-casa .info-text-altres {
+    margin: 0.2em 0 1em;
+}
+.fitxa-casa .info-text {
+    margin: 0.2em 0 1em;
+}
+.fitxa-casa .info-text p {
+    margin: 0 0 1em;
+}
+.enrere {
+    margin: 0.5em 0;
+}
+
+/* Panell lateral quan mostra una fitxa (iframe) */
+.info-panel.amb-fitxa {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+.info-panel.amb-fitxa #info-content {
+    flex: 1;
+    min-height: 0;
+}
+.info-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fff;
+}
+/* Dins del panell només es mostra el text de la fitxa */
+.en-panell .titol-mob,
+.en-panell .enrere,
+.en-panell .fitxa-casa h1 {
+    display: none;
+}
+.en-panell main {
+    padding: 0.5em 0.2em 1em;
+    margin: 0;
+    max-width: none;
+}
+.en-panell .fitxa-casa {
+    width: 100%;
+    margin: 0;
+}
+.en-panell .fitxa-casa h2.info-label:first-of-type {
+    margin-top: 0.4em;
+}
+
+/* Enllaços a altres cases dins del text de la fitxa
+   VERSIÓ NOVA: el text de l'enllaç conserva el color del text; només la ratlla de punts és de color.
+   En passar-hi el ratolí, la ratlla es torna contínua i l'enllaç i la ratlla agafen el color marró. */
+.fitxa-casa a.casa {
+    color: inherit;
+    text-decoration: underline dotted #793a07;
+    text-underline-offset: 2px;
+}
+.fitxa-casa a.casa:hover {
+    color: #793a07;
+    text-decoration: underline solid #793a07;
+}
+
+/* VERSIÓ ANTERIOR (enllaç de color marró amb la ratlla de punts del mateix color).
+   Per tornar-hi: esborra la versió nova de dalt i treu els comentaris d'aquest bloc.
+.fitxa-casa a.casa {
+    color: #793a07;
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
+}
+.fitxa-casa a.casa:hover {
+    text-decoration: underline;
+}
+*/
+
+/* Fotografia de la casa (opcional).
+   Pàgina completa: alineada a l'esquerra i mai més ampla de 450 px. Panell / mòbil: s'adapta a l'amplada
+   disponible. Sense ampliació en clicar.
+   La figura s'ajusta a l'amplada de la foto, de manera que el peu de foto no la pot superar mai. */
+.fitxa-casa .foto-casa {
+    width: fit-content;
+    max-width: min(100%, 450px);
+    margin: 0.7em 0 1.2em;                /* el marge superior separa la foto del rètol (p. ex. HISTÒRIA) */
+}
+.fitxa-casa .foto-casa img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.fitxa-casa .foto-casa figcaption {
+    width: 0;                              /* el peu no ensancha la figura... */
+    min-width: 100%;                       /* ...però ocupa tota l'amplada de la foto */
+    text-align: left;
+    font-size: 0.8rem;
+    color: #555;
+    margin-top: 0.3em;
+}
+.fitxa-casa .foto-casa.vertical {          /* fotografies verticals (excepcionals) */
+    max-width: min(100%, 320px);
+}
+.en-panell .fitxa-casa .foto-casa {
+    max-width: 100%;
+}
+.en-panell .fitxa-casa .foto-casa.vertical {
+    max-width: min(100%, 320px);
+}
