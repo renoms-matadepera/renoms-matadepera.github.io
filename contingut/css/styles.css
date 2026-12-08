@@ -466,6 +466,19 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
 .fitxa-casa .info-text p {
     margin: 0 0 1em;
 }
+/* Llistes dins del text de les fitxes (p. ex. els fills de Cal Monet): una mica d'aire entre elements
+   i sagnat més estret, perquè en mòbil no mengi massa amplada */
+.fitxa-casa .info-text ul,
+.fitxa-casa .info-text ol {
+    margin: 0 0 1em;
+    padding-left: 1.4em;
+}
+.fitxa-casa .info-text li {
+    margin: 0 0 0.6em;
+}
+.fitxa-casa .info-text li:last-child {
+    margin-bottom: 0;
+}
 .enrere {
     margin: 0.5em 0;
 }
@@ -520,22 +533,6 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
     text-decoration: underline solid #793a07;
 }
 
-/* VERSIÓ ANTERIOR (enllaç de color marró amb la ratlla de punts del mateix color).
-   Per tornar-hi: esborra la versió nova de dalt i treu els comentaris d'aquest bloc.
-.fitxa-casa a.casa {
-    color: #793a07;
-    text-decoration: underline dotted;
-    text-underline-offset: 2px;
-}
-.fitxa-casa a.casa:hover {
-    text-decoration: underline;
-}
-*/
-
-/* Fotografia de la casa (opcional).
-   Pàgina completa: alineada a l'esquerra i mai més ampla de 450 px. Panell / mòbil: s'adapta a l'amplada
-   disponible. Sense ampliació en clicar.
-   La figura s'ajusta a l'amplada de la foto, de manera que el peu de foto no la pot superar mai. */
 .fitxa-casa .foto-casa {
     width: fit-content;
     max-width: min(100%, 450px);
@@ -562,4 +559,9 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
 }
 .en-panell .fitxa-casa .foto-casa.vertical {
     max-width: min(100%, 320px);
+}
+/* Fotos: no es poden arrossegar ni desar amb el botó dret (dissuasori, no és una protecció real) */
+.fitxa-casa .foto-casa img {
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
