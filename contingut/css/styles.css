@@ -565,3 +565,8 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
     pointer-events: none;
     -webkit-user-drag: none;
 }
+/* Foto de la capçalera: no es pot arrossegar ni desar amb el botó dret (dissuasori, no és una protecció real) */
+.bloc-foto-header img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
