@@ -39,7 +39,7 @@
   <${t} class="titol-lloc">Renoms de les Cases de Matadepera</${t}>
   <p class="description"><em>Quan dir "Sóc de cal..." era més important que el cognom o l’adreça</em><br></p>
   <div class="bloc-foto-header">
-    <img src="${base}contingut/imatges/panoramica-matadepera-1940.png" alt="Matadepera 1940" class="header-image" width="1000" height="285">
+    <img src="${base}contingut/imatges/panoramica-matadepera-1940.jpg" alt="Matadepera 1940" class="header-image" width="1000" height="285">
   </div>
 </header>
 <nav class="navbar">
@@ -55,12 +55,14 @@ ${items}
   class SiteFooter extends HTMLElement {
     connectedCallback() {
       if (enPanell) return;
+      // Anys del copyright: el d'inici és fix i el final s'actualitza sol
+      const anys = `2025–${Math.max(new Date().getFullYear(), 2025)}`;
       this.innerHTML = `
 <footer>
-  &copy; 2026 Llorenç Robert Lairla i Marc Sellarès Genescà: tots els continguts d'aquest web,<br>
-  excepte altres autors especificats.<br>
-  <span style="color: #eaeaea;">Si compartiu, cal esmentar els autors.</span><br>
-  &copy; 2026 Marc Sellarès Genescà, disseny web i imatges.<br>Tots els drets reservats.
+  &copy; ${anys} Llorenç Robert Lairla i Marc Sellarès Genescà, tots els continguts, excepte altres autors especificats.<br>
+  <strong style="color: #eaeaea;">Si compartiu, cal esmentar els autors.</strong><br>
+  Disseny web: &copy; ${anys} Marc Sellarès Genescà.<br>
+  <span style="font-size: 0.85em;">Llicència <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ca" rel="license">CC BY-NC-ND 4.0</a></span>
 </footer>`;
     }
   }
