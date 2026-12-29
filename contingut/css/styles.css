@@ -1,22 +1,47 @@
-
 /* ==========================================================================
-   Web dels Renoms de Matadepera
+   Web dels Renoms de Matadepera · Full d’estils
    ==========================================================================
 
    Creació i disseny:  Marc Sellarès Genescà
+   Copyright:          © 2025–2027 Marc Sellarès Genescà
    Funcionament:       Web estàtica (HTML, CSS, JavaScript)
-   Data:               2026
-   Llicència:          Creative Commons Reconeixement - Sense Obres Derivades 
-                       4.0 Internacional (CC BY-ND 4.0)
-                       https://creativecommons.org/licenses/by-nd/4.0/
+   Data de creació:    14-10-2025
+   Versió:             2.0 (2027)
+   Llicència:          Creative Commons Reconeixement-NoComercial-SenseObraDerivada
+                       4.0 Internacional (CC BY-NC-ND 4.0)
+                       https://creativecommons.org/licenses/by-nc-nd/4.0/
 
    Descripció:
-   Aquest full d’estils defineix l’aparença general del lloc web 
-   “Renoms de Matadepera”. Inclou estructura responsive, 
-   estils tipogràfics i colors, navegació, taules i panells informatius.
+   Defineix l’aparença general del lloc web “Renoms de Matadepera”:
+   estructura adaptable, tipografia i colors, navegació, taules,
+   panell lateral i fitxes de les cases.
+   Revisat i millorat amb l’assistència de Claude (IA d’Anthropic).
+
+   ÍNDEX
+     1. Base comuna (totes les pàgines)
+     2. Capçalera
+     3. Menú de navegació
+     4. Peu de pàgina
+     5. Pàgina “Cases”: taules de carrers
+     6. Panell lateral (s’obre des de la taula)
+     7. Fitxes de les cases
+     8. Fitxa vista dins del panell
+     9. Pàgina “Fonts i testimonis”
+    10. Llistat de renoms pendents
+    11. Adaptació a pantalles petites (menú)
+
+   Si canvies aquest fitxer, puja el número de “styles.css?v=” de les
+   pàgines perquè els navegadors carreguin la versió nova.
+
+   Colors principals:  #541500 marró · #240a03 marró fosc (menú)
+                       #793a07 enllaços · #ffa53a ressalt
    ========================================================================== */
 
-   body {
+
+/* ==========================================================================
+   1. BASE COMUNA
+   ========================================================================== */
+body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -25,7 +50,16 @@
     color: #000;
     background-color: #fff;
 }
-
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1em;
+    box-sizing: border-box;
+    color: #000;
+    background-color: #fff;
+}
 a {
     color: #793a07;
     text-decoration: none;
@@ -33,6 +67,25 @@ a {
 a:hover {
     text-decoration: underline;
 }
+/* Etiquetes de layout.js (capçalera i peu comuns): no alteren el disseny */
+site-header,
+site-footer {
+    display: contents;
+}
+/* Text centrat vertical i horitzontalment */
+.centrat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   2. CAPÇALERA
+   ========================================================================== */
 header {
     background: #541500;
     color: #fbf0de;
@@ -40,77 +93,79 @@ header {
     padding-top: 1em;
     padding-bottom: 0.5em;
 }
-header img{
+header h1 {
+    margin-bottom: 0.2em;
+}
+header img {
     display: block;
-    margin: 0 auto;
     width: 100%;
     max-width: 970px;
     height: auto;
+    margin: 0 auto;
 }
-
 .bloc-foto-header {
     max-width: 970px;
     margin: 0 auto;
 }
-
-.peu-foto {
-    text-align: right;
-    font-size: xx-small; /* o x-small */
-    margin: 0.3em 0.5em 0.5em 0;
-    color: #d1bbb8;
+/* La foto no es pot arrossegar ni desar amb el botó dret (només dissuasori) */
+.bloc-foto-header img {
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
 .titol-lloc {
     display: inline-block;
     font-family: Georgia, "Bitstream Charter", serif;
-    font-size: 21px;
     font-size: 2.1rem;
 }
-header h1{
-    margin-bottom: 0.2em;
+/* Títol del lloc quan la pàgina té el seu propi <h1> (fitxes) */
+header div.titol-lloc {
+    margin: 0.67em 0 0.2em;
+    font-weight: bold;
 }
 .description {
     margin: 0 1em;
     padding-bottom: 1.5em;
     font-size: 18px;
 }
+
+
+/* ==========================================================================
+   3. MENÚ DE NAVEGACIÓ   (la versió mòbil és a l’apartat 11)
+   ========================================================================== */
 .navbar {
+    position: relative;
+    padding: 0.2em;
     background: #240a03;
     color: #fbf0de;
-    padding: 0.2em;
-    position: relative;
-    box-shadow: 4px 3px 9px 0px rgba(35, 35, 35, 0.7);
+    box-shadow: 4px 3px 9px 0 rgba(35, 35, 35, 0.7);
 }
 .menu {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  background-color: #240a03;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: #240a03;
 }
-
 .menu li {
-  margin: 0;
+    margin: 0;
 }
-
 .menu a {
-  display: block;
-  padding: 0.8em 1.2em;
-  color: white;
-  text-decoration: none;
-  transition: color 0.3s ease;
+    display: block;
+    padding: 0.8em 1.2em;
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
-
 .menu a:hover {
-  color: #ffa53a; 
+    color: #ffa53a;
 }
-
 .menu a.active {
-  background-color: #541500;
-  font-weight: bold;
+    background-color: #541500;
+    font-weight: bold;
 }
-
+/* Botó ☰: amagat a l’escriptori */
 .menu-icon {
     display: none;
     font-size: 2em;
@@ -119,376 +174,149 @@ header h1{
 #toggle-menu {
     display: none;
 }
-main {
-    flex: 1;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 1em;
-    width: 100%;
-    box-sizing: border-box;
-    color: #000;
-    background-color: #fff;
-}
+/* Títol de la pàgina que només es veu al mòbil */
 .titol-mob {
     display: none;
 }
-.centrat { /*text index */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    text-align: center;
-}
-/* ===== ESTILS AFEGITS PER LES TAULES DE RENOMS ===== */
-table.taula-renoms {
-  border-collapse: collapse;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-table.taula-renoms th,
-table.taula-renoms td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: center;
-  vertical-align: middle;
-}
 
-table.taula-renoms th {
-  background-color: #f2f2f2;
-  font-size: small;
-}
-table.taula-renoms td:nth-child(2),
-table.taula-renoms td:nth-child(3) {
-  font-weight: bold;
-}
-table.taula-renoms td:nth-child(4),
-table.taula-renoms td:nth-child(5) {
-  text-align: left;
-  vertical-align: top;
-}
-.taula-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1000px;
-  margin: 0 auto;
-}
 
-.back-to-list {
-  font-size: 1.2em;      /* mida de la fletxa */
-  text-decoration: none; /* sense ratlleta */
-}
-
-.back-to-list:hover {
-  color: #ffa53a;    /* color en passar el cursor */
-  text-decoration: none; /* assegura que no apareix la ratlleta */
-}
-/* ===== Taules Cases ===== */
-.taula-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  max-width: 1000px;
-  margin: 2em auto 0.5em;
-}
-.taula-header h3 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-.back-to-list {
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1;
-  color: #541500;
-}
-.back-to-list:hover {
-  color: #a32900;
-  text-decoration: none;
-}
-
-/* Taula */
-.taula-renoms {
-  border-collapse: collapse;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto 2em;
-}
-.taula-renoms th,
-.taula-renoms td {
-  border: 1px solid #ccc;
-  padding: 0.5em;
-  text-align: center;
-  vertical-align: middle;
-}
-.taula-renoms th {
-  background-color: #e8ded1;
-  font-weight: bold;
-}
-
-/* Panell informatiu lateral */
-.info-panel {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 90%;
-  max-width: 600px;
-  height: 100%;
-  background: #fff;
-  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
-  padding: 1em;
-  overflow-y: auto;
-  transition: right 0.3s ease-in-out;
-  z-index: 1000;
-}
-.info-panel.open {
-  right: 0;
-}
-.info-panel h3 {
-  margin-top: 0;
-  font-size: 1.2rem;
-  color: #541500;
-}
-.info-panel .close-btn {
-  background: none;
-  border: none;
-  font-size: 2em;
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  cursor: pointer;
-  color: #541500;
-}
-.info-label {
-  font-weight: bold;
-  font-size: 0.9rem;
-  margin-top: 1em;
-  color: #444;
-}
-.info-text {
-  margin: 0.2em 0 1em;
-  text-align: justify;
-}
-.info-text-altres {
-  margin: 0.2em 0 1em;
-  color: #541500;
-  font-weight: bold;
-}
-.info-address {
-  font-style: italic;
-  font-size: 0.9rem;
-  color: #666;
-  margin-bottom: 3em;
-}
-.info-link {
-  background: none;
-  border: none;
-  color: #793a07;
-  cursor: pointer;
-  font: inherit;
-  padding: 0;
-  text-decoration: none;
-}
-
-.info-link:hover {
-  text-decoration: underline;
-}
-
-.highlight-row td {
-    background-color: #edbfb1;
-    transition: background-color 0.8s ease;
-}
-
-.active-row td {
-    background-color: #e5ccb7 !important;
-}
-
-/* ===== Fi Taules Cases ===== */
-
-.fonts-doc{
-font-family: serif;  
-}
-
-/* Ordre llistat TESTIMONIS a fonts */
-
-.testimonis {
-    display: table;
-    margin-left: clamp(0em, 2vw, 1em); /* entre 0 i 1em depenent de l'ample */
-  }
-  .testimoni {
-    display: table-row;
-  }
-  .testimoni span {
-    display: table-cell;
-    padding: 0 .1em;
-    white-space: nowrap;
-  }
-  .nom { text-align: left; }
-  .cognoms { text-align: left; }
-  .renom { text-align: left; }
-
-  
-
-/* ===== Llistat de renoms pendents ===== */
-
-.llistat-pendents {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    max-width: 1000px;
-    margin: 1.5em auto 2em;
-}
-
-.llistat-pendents ul {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    column-count: 4;
-    column-gap: 1.2em;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.llistat-pendents li {
-    margin: 0;
-    padding: 0.25em 0;
-    font-weight: bold;
-    break-inside: avoid;
-    overflow-wrap: anywhere;
-}
-
-/* Pantalles mitjanes: 3 columnes */
-@media (max-width: 900px) {
-    .llistat-pendents ul {
-        column-count: 3;
-    }
-}
-
-/* Pantalles estretes: 2 columnes */
-@media (max-width: 650px) {
-    .llistat-pendents ul {
-        column-count: 2;
-    }
-}
-
-/* Mòbils: dues columnes adaptables */
-@media (max-width: 428px) {
-    .llistat-pendents ul {
-        column-count: 2;
-        column-gap: 0.4em;
-        font-size: 0.9em;
-    }
-}
-
-/* ===== Fi llistat de renoms pendents ===== */
-
-@media (max-width: 428px) {
-  .testimonis {
-    display: block;      /* deixem de fer servir taula */
-    margin-left: 0;
-    font-size: 0.9em; 
-  }
-  .testimoni {
-    display: block;      /* cada testimoni ocupa tota l’amplada */
-    margin-bottom: 0.3em;
-  }
-  .testimoni span {
-    display: inline;     /* que el text pugui saltar de línia */
-    white-space: normal; /* permet trencar */
-    padding: 0;
-  }
-}
-
-/* ===== Fi Ordre TESTIMONIS ===== */
-
-@media (max-width: 768px) {
-    .menu {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-    }
-    #toggle-menu:checked + .menu-icon + .menu {
-        display: flex;
-    }
-    .menu-icon {
-        text-align: center;
-        display: block;
-    }
-    .titol-mob {
-        display: block;
-        color: #790b07;
-        font-weight: bold;
-        margin-top: 0;
-    }
-}
+/* ==========================================================================
+   4. PEU DE PÀGINA
+   ========================================================================== */
 footer {
+    margin-top: auto;
+    padding: 1em;
     background: #333;
     color: #b9b9b9;
     text-align: center;
     font-size: 0.8rem;
-    padding: 1em;
-    margin-top: auto;
+}
+footer a {                          /* enllaç discret: ratlla només en passar-hi */
+    color: inherit;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
 }
 
-/* Etiquetes de layout.js (capçalera i peu comuns): no alteren el disseny */
-site-header, site-footer {
-    display: contents;
+
+/* ==========================================================================
+   5. PÀGINA “CASES”: TAULES DE CARRERS
+   ========================================================================== */
+/* Nom del carrer i fletxa per tornar al llistat */
+.taula-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    max-width: 1000px;
+    margin: 2em auto 0.5em;
+}
+.taula-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+.back-to-list {
+    font-size: 1.2em;               /* mida de la fletxa */
+    font-weight: bold;
+    color: #541500;
+    text-decoration: none;
+}
+.back-to-list:hover {
+    color: #a32900;
+    text-decoration: none;
 }
 
-/* ===== Fitxes de les cases (cases/<casa>.html) ===== */
-header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu propi <h1> */
-    margin: 0.67em 0 0.2em;
+/* Taula de renoms */
+table.taula-renoms {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+table.taula-renoms th,
+table.taula-renoms td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+table.taula-renoms th {
+    background-color: #f2f2f2;
+    font-size: small;
     font-weight: bold;
 }
-.fitxa-casa {
-    width: min(900px, calc(100% - 2em));
-    margin: 1.5em auto 3em;
-}
-.fitxa-casa h1 {
-    color: #541500;
-    font-size: 1.8rem;
-    margin: 0 0 0.6em;
-}
-.fitxa-casa h2.info-label {
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    margin: 1.6em 0 0.3em;
-    color: #444;
-}
-.fitxa-casa .info-text-altres {
-    margin: 0.2em 0 1em;
-}
-.fitxa-casa .info-text {
-    margin: 0.2em 0 1em;
-}
-.fitxa-casa .info-text p {
-    margin: 0 0 1em;
-}
-/* Llistes dins del text de les fitxes (p. ex. els fills de Cal Monet): una mica d'aire entre elements
-   i sagnat més estret, perquè en mòbil no mengi massa amplada */
-.fitxa-casa .info-text ul,
-.fitxa-casa .info-text ol {
-    margin: 0 0 1em;
-    padding-left: 1.4em;
-}
-.fitxa-casa .info-text li {
-    margin: 0 0 0.6em;
-}
-.fitxa-casa .info-text li:last-child {
-    margin-bottom: 0;
-}
-.enrere {
-    margin: 0.5em 0;
+table.taula-renoms td:nth-child(2),
+table.taula-renoms td:nth-child(3) {
+    font-weight: bold;
 }
 
-/* Panell lateral quan mostra una fitxa (iframe) */
+/* Noms que obren una fitxa */
+.info-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #793a07;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.info-link:hover {
+    text-decoration: underline;
+}
+/* Fila marcada: momentàniament (highlight) i mentre la fitxa és oberta (active) */
+.highlight-row td {
+    background-color: #edbfb1;
+    transition: background-color 0.8s ease;
+}
+.active-row td {
+    background-color: #e5ccb7 !important;
+}
+
+
+/* ==========================================================================
+   6. PANELL LATERAL
+   ========================================================================== */
+.info-panel {
+    position: fixed;
+    top: 0;
+    right: -100%;                   /* amagat fora de la pantalla */
+    z-index: 1000;
+    width: 90%;
+    max-width: 600px;
+    height: 100%;
+    padding: 1em;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+    transition: right 0.3s ease-in-out;
+}
+.info-panel.open {
+    right: 0;
+}
+.info-panel h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #541500;
+}
+.info-panel .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #541500;
+    font-size: 2em;
+    cursor: pointer;
+}
+/* Quan el panell mostra una fitxa (dins d’un iframe) */
 .info-panel.amb-fitxa {
     display: flex;
     flex-direction: column;
     overflow: hidden;
     padding-bottom: 0;
+}
+.info-panel.amb-fitxa h3 {
+    margin-bottom: 0.2em;
 }
 .info-panel.amb-fitxa #info-content {
     flex: 1;
@@ -501,28 +329,69 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
     border: 0;
     background: #fff;
 }
-/* Dins del panell només es mostra el text de la fitxa */
-.en-panell .titol-mob,
-.en-panell .enrere,
-.en-panell .fitxa-casa h1 {
-    display: none;
+
+
+/* ==========================================================================
+   7. FITXES DE LES CASES   (cases/<casa>.html)
+   ========================================================================== */
+.enrere {
+    margin: 0.5em 0;
 }
-.en-panell main {
-    padding: 0.5em 0.2em 1em;
-    margin: 0;
-    max-width: none;
-}
-.en-panell .fitxa-casa {
-    width: 100%;
-    margin: 0;
-}
-.en-panell .fitxa-casa h2.info-label:first-of-type {
-    margin-top: 0.4em;
+.fitxa-casa {
+    width: min(900px, calc(100% - 2em));
+    margin: 1.5em auto 3em;
 }
 
-/* Enllaços a altres cases dins del text de la fitxa
-   VERSIÓ NOVA: el text de l'enllaç conserva el color del text; només la ratlla de punts és de color.
-   En passar-hi el ratolí, la ratlla es torna contínua i l'enllaç i la ratlla agafen el color marró. */
+/* Renom principal i adreça */
+.fitxa-casa h1 {
+    margin: 0 0 0.6em;
+    color: #541500;
+    font-size: 1.8rem;
+}
+.fitxa-casa h1:has(+ .adreca-casa) {
+    margin-bottom: 0.15em;
+}
+.fitxa-casa .adreca-casa {
+    margin: 0 0 1.2em;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Rètols (Altres renoms, Història, Origen) i textos */
+.fitxa-casa h2.info-label {
+    margin: 1.6em 0 0.3em;
+    color: #444;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+.fitxa-casa .info-text-altres {
+    margin: 0.2em 0 1em;
+    color: #541500;
+    font-weight: bold;
+}
+.fitxa-casa .info-text {
+    margin: 0.2em 0 1em;
+    text-align: justify;
+}
+.fitxa-casa .info-text p {
+    margin: 0 0 1em;
+}
+/* Llistes dins del text (p. ex. els fills de Cal Monet), amb poc sagnat per al mòbil */
+.fitxa-casa .info-text ul,
+.fitxa-casa .info-text ol {
+    margin: 0 0 1em;
+    padding-left: 1.4em;
+}
+.fitxa-casa .info-text li {
+    margin: 0 0 0.6em;
+}
+.fitxa-casa .info-text li:last-child {
+    margin-bottom: 0;
+}
+
+/* Enllaços a altres cases: text del mateix color i ratlla de punts marró */
 .fitxa-casa a.casa {
     color: inherit;
     text-decoration: underline dotted #793a07;
@@ -533,26 +402,61 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
     text-decoration: underline solid #793a07;
 }
 
+/* Fotografies */
 .fitxa-casa .foto-casa {
     width: fit-content;
     max-width: min(100%, 450px);
-    margin: 0.7em 0 1.2em;                /* el marge superior separa la foto del rètol (p. ex. HISTÒRIA) */
+    margin: 0.7em 0 1.2em;          /* el marge superior separa la foto del rètol */
+}
+.fitxa-casa .foto-casa.vertical {   /* fotos verticals (excepcionals) */
+    max-width: min(100%, 320px);
 }
 .fitxa-casa .foto-casa img {
     display: block;
     max-width: 100%;
     height: auto;
+    pointer-events: none;           /* no es pot arrossegar ni desar (només dissuasori) */
+    -webkit-user-drag: none;
 }
 .fitxa-casa .foto-casa figcaption {
-    width: 0;                              /* el peu no ensancha la figura... */
-    min-width: 100%;                       /* ...però ocupa tota l'amplada de la foto */
+    width: 0;                       /* el peu no eixampla la figura... */
+    min-width: 100%;                /* ...però ocupa tota l’amplada de la foto */
+    margin-top: 0.3em;
     text-align: left;
     font-size: 0.8rem;
     color: #555;
-    margin-top: 0.3em;
 }
-.fitxa-casa .foto-casa.vertical {          /* fotografies verticals (excepcionals) */
-    max-width: min(100%, 320px);
+
+
+/* ==========================================================================
+   8. FITXA VISTA DINS DEL PANELL
+   ========================================================================== */
+/* Dins del panell només es mostra el text de la fitxa */
+.en-panell .titol-mob,
+.en-panell .enrere,
+.en-panell .fitxa-casa h1 {
+    display: none;
+}
+.en-panell main {
+    max-width: none;
+    margin: 0;
+    padding: 0 0.8em 1em 0;         /* a la dreta, aire fins a la barra de desplaçament */
+}
+.en-panell .fitxa-casa {
+    width: 100%;
+    margin: 0;
+}
+/* L’adreça queda fixa sota el renom mentre es desplaça el text */
+.en-panell .fitxa-casa .adreca-casa {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0;
+    padding: 0 0 0.5em;
+    background: #fff;
+}
+.en-panell .fitxa-casa h2.info-label:first-of-type {
+    margin-top: 0.4em;
 }
 .en-panell .fitxa-casa .foto-casa {
     max-width: 100%;
@@ -560,13 +464,112 @@ header div.titol-lloc {            /* títol del lloc quan la pàgina té el seu
 .en-panell .fitxa-casa .foto-casa.vertical {
     max-width: min(100%, 320px);
 }
-/* Fotos: no es poden arrossegar ni desar amb el botó dret (dissuasori, no és una protecció real) */
-.fitxa-casa .foto-casa img {
-    pointer-events: none;
-    -webkit-user-drag: none;
+
+
+/* ==========================================================================
+   9. PÀGINA “FONTS I TESTIMONIS”
+   ========================================================================== */
+.fonts-doc {
+    font-family: serif;
 }
-/* Foto de la capçalera: no es pot arrossegar ni desar amb el botó dret (dissuasori, no és una protecció real) */
-.bloc-foto-header img {
-    pointer-events: none;
-    -webkit-user-drag: none;
+/* Llistat de testimonis ordenat en columnes */
+.testimonis {
+    display: table;
+    margin-left: clamp(0em, 2vw, 1em);
+}
+.testimoni {
+    display: table-row;
+}
+.testimoni span {
+    display: table-cell;
+    padding: 0 0.1em;
+    white-space: nowrap;
+}
+.nom,
+.cognoms,
+.renom {
+    text-align: left;
+}
+/* Mòbil: cada testimoni en un sol paràgraf */
+@media (max-width: 428px) {
+    .testimonis {
+        display: block;
+        margin-left: 0;
+        font-size: 0.9em;
+    }
+    .testimoni {
+        display: block;
+        margin-bottom: 0.3em;
+    }
+    .testimoni span {
+        display: inline;
+        padding: 0;
+        white-space: normal;
+    }
+}
+
+
+/* ==========================================================================
+   10. LLISTAT DE RENOMS PENDENTS
+   ========================================================================== */
+.llistat-pendents {
+    width: 100%;
+    min-width: 0;
+    max-width: 1000px;
+    margin: 1.5em auto 2em;
+    box-sizing: border-box;
+}
+.llistat-pendents ul {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    column-count: 4;
+    column-gap: 1.2em;
+}
+.llistat-pendents li {
+    margin: 0;
+    padding: 0.25em 0;
+    font-weight: bold;
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+    .llistat-pendents ul { column-count: 3; }
+}
+@media (max-width: 650px) {
+    .llistat-pendents ul { column-count: 2; }
+}
+@media (max-width: 428px) {
+    .llistat-pendents ul {
+        column-gap: 0.4em;
+        font-size: 0.9em;
+    }
+}
+
+
+/* ==========================================================================
+   11. ADAPTACIÓ A PANTALLES PETITES (MENÚ)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+    #toggle-menu:checked + .menu-icon + .menu {
+        display: flex;
+    }
+    .menu-icon {
+        display: block;
+        text-align: center;
+    }
+    .titol-mob {
+        display: block;
+        margin-top: 0;
+        color: #790b07;
+        font-weight: bold;
+    }
 }
